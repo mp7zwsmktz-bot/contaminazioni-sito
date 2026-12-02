@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<!--
+  SITO DI PROVA — pagina principale (Home)
+  Questo è un commento: il browser non lo mostra.
+  Un commento si apre con "minore, punto esclamativo, due trattini" e si chiude
+  con "due trattini, maggiore". Attenzione: non scrivere quei segni DENTRO un
+  commento, altrimenti il commento si chiude prima e il testo compare sul sito.
+  Il testo visibile è quello tra i "tag", per esempio <p>questo</p>.
+  Colori e impaginazione sono in style.css.
+-->
+<html lang="it">
+<head>
+  <!-- Impostazioni della pagina: non si vedono, ma servono al browser -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- NON INDICIZZARE: chiede a Google e agli altri motori di ricerca di non mostrare
+       questa pagina nei risultati. Quando il sito sarà pronto per il lancio,
+       cancella queste righe e ripubblica. -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Il titolo che compare nella scheda del browser -->
+  <title>ContaminAzioni Festival</title>
+
+  <!-- Collega il file degli stili (colori, caratteri, spazi) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- BARRA DI ANNUNCIO: striscia nera in cima con la prossima edizione -->
+  <div class="annuncio">
+    <p>
+      × Prossima edizione:
+      <span class="censura" data-testo="??.?? — ??.??" aria-hidden="true">??.?? — ??.??</span>
+      <span class="solo-lettori">date da definire</span>
+      · Milano
+    </p>
+    <a href="info.html">Informazioni →</a>
+  </div>
+
+  <!-- INTESTAZIONE: nome del festival e menu (resta in alto mentre scorri).
+       aria-current="page" indica la scheda in cui ci si trova (la sottolinea).
+       I link con # portano a una sezione di questa stessa pagina. -->
+  <header>
+    <a class="logo" href="index.html">ContaminAzioni</a>
+    <nav>
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="#programma">Programma</a>
+      <a href="#artisti">Artisti</a>
+      <a href="info.html">Informazioni</a>
+      <a class="nav-pulsante" href="https://www.instagram.com/contaminazioni.festival/">Seguici</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- APERTURA: a sinistra il tema gigante, a destra la figura di pixel -->
+    <div class="hero">
+      <div class="hero-testo">
+        <p class="coordinate">N 45°43'368<br>E 9°22'948<br>Milano, Lombardia</p>
+        <div>
+          <p class="hero-sopra">ContaminAzioni Festival — tema</p>
+          <h1>Corpo</h1>
+          <p class="hero-sotto">Digital Arts · Performance · Electronic Music</p>
+        </div>
+      </div>
+
+      <div class="hero-figura">
+        <!-- LA FIGURA DI PIXEL: un corpo fatto di quadratini (16 colonne × 32 righe).
+             Ogni <rect> è un rettangolo: x e y = dove inizia, width e height = quanto è grande.
+             aria-hidden="true": è solo decorazione, i lettori vocali la saltano. -->
+        <svg class="figura" viewBox="0 0 16 32" aria-hidden="true">
+          <!-- Il corpo (nero) -->
+          <g class="pieno">
+            <rect x="6" y="1" width="4" height="5"/>   <!-- testa -->
+            <rect x="7" y="6" width="2" height="1"/>   <!-- collo -->
+            <rect x="4" y="7" width="8" height="10"/>  <!-- busto -->
+            <rect x="2" y="8" width="2" height="9"/>   <!-- braccio sinistro -->
+            <rect x="12" y="8" width="2" height="9"/>  <!-- braccio destro -->
+            <rect x="1" y="17" width="2" height="2"/>  <!-- mano sinistra -->
+            <rect x="13" y="17" width="2" height="2"/> <!-- mano destra -->
+            <rect x="4" y="17" width="8" height="2"/>  <!-- bacino -->
+            <rect x="4" y="19" width="3" height="12"/> <!-- gamba sinistra -->
+            <rect x="9" y="19" width="3" height="12"/> <!-- gamba destra -->
+            <rect x="3" y="31" width="4" height="1"/>  <!-- piede sinistro -->
+            <rect x="9" y="31" width="4" height="1"/>  <!-- piede destro -->
+          </g>
+          <!-- Pixel mancanti: "buchi" del colore dello sfondo -->
+          <g class="buco">
+            <rect x="6" y="9" width="2" height="1"/>
+            <rect x="9" y="15" width="1" height="2"/>
+            <rect x="5" y="24" width="1" height="1"/>
+            <rect x="10" y="27" width="1" height="2"/>
+          </g>
+          <!-- Pixel "fuggiti" dal corpo (grigi) -->
+          <g class="spostato">
+            <rect x="14" y="11" width="1" height="1"/>
+            <rect x="15" y="13" width="1" height="1"/>
+            <rect x="0" y="14" width="1" height="1"/>
+            <rect x="13" y="23" width="1" height="1"/>
+            <rect x="1" y="26" width="1" height="1"/>
+            <rect x="11" y="3" width="1" height="1"/>
+          </g>
+          <!-- La fetta del busto che scivola di lato (animata in style.css) -->
+          <rect class="fetta" x="4" y="12" width="8" height="2"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- FASCIA GRIGIA CHE SCORRE: il testo è ripetuto apposta
+         (serve per far ripartire lo scorrimento senza stacchi) -->
+    <div class="nastro" aria-hidden="true">
+      <div class="nastro-testo">
+        <span>Corpo ×</span><span>Digital Arts ×</span><span>Performance ×</span><span>Electronic Music ×</span>
+        <span>Corpo ×</span><span>Digital Arts ×</span><span>Performance ×</span><span>Electronic Music ×</span>
+        <span>Corpo ×</span><span>Digital Arts ×</span><span>Performance ×</span><span>Electronic Music ×</span>
+        <span>Corpo ×</span><span>Digital Arts ×</span><span>Performance ×</span><span>Electronic Music ×</span>
+      </div>
+    </div>
+
+    <!-- 01 IL TEMA: frase grande a sinistra, testo normale a destra -->
+    <section class="bianca">
+      <div class="contenuto">
+        <div class="sezione-titolo">
+          <h2>Il tema</h2>
+          <p class="etichetta">01 / 04</p>
+        </div>
+        <div class="due-colonne">
+          <p class="frase-grande">Testo di esempio: qui andrà una frase che presenta il tema di questa edizione, il corpo, e il suo incontro con la tecnologia.</p>
+          <div>
+            <p>Questo è un testo di esempio. Qui andrà una breve presentazione del festival: di che cosa parla, a chi si rivolge e perché vale la pena partecipare.</p>
+            <p>Questo è un secondo paragrafo di esempio. Puoi cambiarlo, cancellarlo o copiarlo per aggiungerne altri.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 ARTISTI: nomi in fila, ancora "censurati" perché non annunciati.
+         Quando avrete i nomi veri, sostituite ogni <span class="censura">...</span>
+         con il nome scritto normalmente. -->
+    <section id="artisti">
+      <div class="contenuto">
+        <div class="sezione-titolo">
+          <h2>Artisti</h2>
+          <p class="etichetta">02 / 04</p>
+        </div>
+        <p class="lineup">
+          <span class="solo-lettori">Line-up da annunciare.</span>
+          <span class="censura" data-testo="????? ??????" aria-hidden="true">????? ??????</span>
+          <span class="sep" aria-hidden="true">×</span>
+          <span class="censura" data-testo="???????" aria-hidden="true">???????</span>
+          <span class="sep" aria-hidden="true">×</span>
+          <span class="censura" data-testo="??? ????????" aria-hidden="true">??? ????????</span>
+          <span class="sep" aria-hidden="true">×</span>
+          <span class="censura" data-testo="?????" aria-hidden="true">?????</span>
+          <span class="sep" aria-hidden="true">×</span>
+          <span class="censura" data-testo="?????? ????" aria-hidden="true">?????? ????</span>
+          <span class="sep" aria-hidden="true">×</span>
+          <span class="censura" data-testo="????????" aria-hidden="true">????????</span>
+          <span class="sep" aria-hidden="true">×</span>
+          <span class="censura" data-testo="?? ??????" aria-hidden="true">?? ??????</span>
+          <span class="sep" aria-hidden="true">×</span>
+          <span class="censura" data-testo="??????? ???" aria-hidden="true">??????? ???</span>
+        </p>
+        <p class="nota">Line-up in arrivo.</p>
+      </div>
+    </section>
+
+    <!-- 03 PROGRAMMA: una riga per evento (data, formato, titolo, luogo).
+         Per aggiungere un evento copia un blocco <li class="riga-programma">...</li> -->
+    <section id="programma" class="bianca">
+      <div class="contenuto">
+        <div class="sezione-titolo">
+          <h2>Programma</h2>
+          <p class="etichetta">03 / 04</p>
+        </div>
+        <ul class="programma">
+          <li class="riga-programma">
+            <span class="giorno"><span class="censura" data-testo="??.??" aria-hidden="true">??.??</span><span class="solo-lettori">Data da definire</span></span>
+            <span class="formato">Performance</span>
+            <span class="titolo-evento">Titolo della performance</span>
+            <span class="luogo">Milano</span>
+          </li>
+          <li class="riga-programma">
+            <span class="giorno"><span class="censura" data-testo="??.??" aria-hidden="true">??.??</span><span class="solo-lettori">Data da definire</span></span>
+            <span class="formato">Live music</span>
+            <span class="titolo-evento">Titolo del live set</span>
+            <span class="luogo">Milano</span>
+          </li>
+          <li class="riga-programma">
+            <span class="giorno"><span class="censura" data-testo="??.??" aria-hidden="true">??.??</span><span class="solo-lettori">Data da definire</span></span>
+            <span class="formato">Exhibition</span>
+            <span class="titolo-evento">Titolo della mostra</span>
+            <span class="luogo">Milano</span>
+          </li>
+          <li class="riga-programma">
+            <span class="giorno"><span class="censura" data-testo="??.??" aria-hidden="true">??.??</span><span class="solo-lettori">Data da definire</span></span>
+            <span class="formato">Workshop</span>
+            <span class="titolo-evento">Titolo del workshop</span>
+            <span class="luogo">Milano</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 04 FORMATI: tre schede con riquadri immagine di forme diverse.
+         Quando avrete le foto, al posto di <div class="immagine ...">Immagine</div>
+         si mette <img src="nome-foto.jpg" alt="descrizione della foto"> -->
+    <section>
+      <div class="contenuto">
+        <div class="sezione-titolo">
+          <h2>Formati</h2>
+          <p class="etichetta">04 / 04</p>
+        </div>
+        <div class="formati">
+          <div class="scheda largo">
+            <div class="immagine immagine-orizzontale">[ immagine ]</div>
+            <p class="etichetta">01 / 03</p>
+            <h3>Performance &amp; Live</h3>
+            <p>Testo di esempio: performance dal vivo e live set di musica elettronica.</p>
+          </div>
+          <div class="scheda">
+            <div class="immagine immagine-verticale">[ immagine ]</div>
+            <p class="etichetta">02 / 03</p>
+            <h3>Workshop</h3>
+            <p>Testo di esempio: laboratori pratici tra corpo e tecnologia.</p>
+          </div>
+          <div class="scheda striscia">
+            <div class="immagine immagine-striscia">[ immagine ]</div>
+            <p class="etichetta">03 / 03</p>
+            <h3>Exhibition</h3>
+            <p>Testo di esempio: opere di arte digitale e installazioni.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIÈ DI PAGINA: colonne di link, scritta gigante e numero di versione -->
+  <footer>
+    <div class="footer-colonne">
+      <div>
+        <h2>Festival</h2>
+        <p><a href="index.html">Home</a></p>
+        <p><a href="info.html">Informazioni</a></p>
+      </div>
+      <div>
+        <h2>Seguici</h2>
+        <p><a href="https://www.instagram.com/contaminazioni.festival/">Instagram</a></p>
+        <p><a href="https://linktr.ee/contaminazioni">Linktree</a></p>
+      </div>
+      <div>
+        <h2>Contatti</h2>
+        <p><a href="mailto:info@esempio.it">info@esempio.it</a></p>
+        <p>Milano, Lombardia</p>
+      </div>
+    </div>
+    <p class="footer-marchio" aria-hidden="true">ContaminAzioni</p>
+    <div class="footer-fondo">
+      <p>ContaminAzioni Festival — Digital Arts, Performance &amp; Electronic Music</p>
+      <!-- Cambia questo numero quando fai una modifica: se online vedi il numero nuovo,
+           vuol dire che l'aggiornamento è stato pubblicato -->
+      <p class="versione">Versione 8</p>
+    </div>
+  </footer>
+
+</body>
+</html>

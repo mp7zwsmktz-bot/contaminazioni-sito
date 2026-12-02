@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!--
+  SITO DI PROVA — seconda pagina (Informazioni)
+  Serve anche a controllare che, una volta online, i collegamenti tra le pagine funzionino.
+-->
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- NON INDICIZZARE: chiede a Google e agli altri motori di ricerca di non mostrare
+       questa pagina nei risultati. Quando il sito sarà pronto per il lancio,
+       cancella queste righe e ripubblica. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Informazioni — ContaminAzioni Festival</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- BARRA DI ANNUNCIO (uguale alla home) -->
+  <div class="annuncio">
+    <p>
+      × Prossima edizione:
+      <span class="censura" data-testo="??.?? — ??.??" aria-hidden="true">??.?? — ??.??</span>
+      <span class="solo-lettori">date da definire</span>
+      · Milano
+    </p>
+    <a href="index.html">← Home</a>
+  </div>
+
+  <!-- INTESTAZIONE: qui la scheda attiva è "Informazioni".
+       I link Programma e Artisti portano alle sezioni della home. -->
+  <header>
+    <a class="logo" href="index.html">ContaminAzioni</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="index.html#programma">Programma</a>
+      <a href="index.html#artisti">Artisti</a>
+      <a href="info.html" aria-current="page">Informazioni</a>
+      <a class="nav-pulsante" href="https://www.instagram.com/contaminazioni.festival/">Seguici</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- TITOLO GRANDE DELLA PAGINA -->
+    <section class="pagina-titolo bianca">
+      <div class="contenuto">
+        <p class="etichetta">× ContaminAzioni Festival</p>
+        <h1>Informazioni</h1>
+      </div>
+    </section>
+
+    <section>
+      <div class="contenuto">
+        <!-- TABELLA: ogni "riga-info" ha un titolo a sinistra e il contenuto a destra.
+             Per aggiungere una riga copia un blocco <div class="riga-info">...</div> -->
+        <div class="tabella-info">
+
+          <div class="riga-info">
+            <h2>Quando</h2>
+            <div>
+              <!-- Date "censurate" con effetto glitch (stile in style.css, cerca "censura") -->
+              <p>
+                <span class="censura" data-testo="?? — ?? ?????? ????" aria-hidden="true">?? — ?? ?????? ????</span>
+                <span class="solo-lettori">Date da definire.</span>
+              </p>
+              <p class="nota">Le date saranno annunciate presto.</p>
+            </div>
+          </div>
+
+          <div class="riga-info">
+            <h2>Dove</h2>
+            <div>
+              <p>Milano, Lombardia</p>
+              <p class="nota">Sede da definire.</p>
+            </div>
+          </div>
+
+          <div class="riga-info">
+            <h2>Tema</h2>
+            <div>
+              <p>Corpo</p>
+              <p class="nota">Testo di esempio: qui andrà una riga sul tema dell'edizione.</p>
+            </div>
+          </div>
+
+          <div class="riga-info">
+            <h2>Contatti</h2>
+            <div>
+              <!-- "mailto:" apre il programma di posta con l'indirizzo già scritto -->
+              <p>Scrivici a <a href="mailto:info@esempio.it">info@esempio.it</a></p>
+            </div>
+          </div>
+
+          <div class="riga-info">
+            <h2>Seguici</h2>
+            <div>
+              <p><a href="https://www.instagram.com/contaminazioni.festival/">@contaminazioni.festival</a> su Instagram</p>
+              <p><a href="https://linktr.ee/contaminazioni">linktr.ee/contaminazioni</a></p>
+            </div>
+          </div>
+
+        </div>
+
+        <a class="pulsante" href="index.html">Torna alla home</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIÈ DI PAGINA (uguale alla home) -->
+  <footer>
+    <div class="footer-colonne">
+      <div>
+        <h2>Festival</h2>
+        <p><a href="index.html">Home</a></p>
+        <p><a href="info.html">Informazioni</a></p>
+      </div>
+      <div>
+        <h2>Seguici</h2>
+        <p><a href="https://www.instagram.com/contaminazioni.festival/">Instagram</a></p>
+        <p><a href="https://linktr.ee/contaminazioni">Linktree</a></p>
+      </div>
+      <div>
+        <h2>Contatti</h2>
+        <p><a href="mailto:info@esempio.it">info@esempio.it</a></p>
+        <p>Milano, Lombardia</p>
+      </div>
+    </div>
+    <p class="footer-marchio" aria-hidden="true">ContaminAzioni</p>
+    <div class="footer-fondo">
+      <p>ContaminAzioni Festival — Digital Arts, Performance &amp; Electronic Music</p>
+      <p class="versione">Versione 8</p>
+    </div>
+  </footer>
+
+</body>
+</html>

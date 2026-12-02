@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!--
+  SITO DI PROVA — pagina extra di "login" (solo scenografia)
+  Non è collegata dalle altre pagine: ci si arriva scrivendo /login.html nell'indirizzo.
+  ATTENZIONE: non è un vero login. I campi non vengono inviati né salvati da nessuna parte
+  (non c'è un modulo "form"): il pulsante mostra solo il messaggio "accesso negato".
+-->
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- NON INDICIZZARE: come le altre pagine di prova, i motori di ricerca non la mostrano -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Titolo nella scheda del browser, scritto con caratteri "larghi" giapponesi per l'effetto retrò -->
+  <title>ＣｏｎｔａｍｉｎＡｚｉｏｎｉ　／　Ｌｏｇｉｎ</title>
+
+  <!-- Prima gli stili comuni (colori, pulsante, animazioni), poi quelli solo di questa pagina -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body class="login-pagina">
+
+  <main class="login-box">
+
+    <!-- La figura di pixel della home, in piccolo (stessi quadratini, colori invertiti in login.css) -->
+    <svg class="figura" viewBox="0 0 16 32" aria-hidden="true">
+      <g class="pieno">
+        <rect x="6" y="1" width="4" height="5"/>
+        <rect x="7" y="6" width="2" height="1"/>
+        <rect x="4" y="7" width="8" height="10"/>
+        <rect x="2" y="8" width="2" height="9"/>
+        <rect x="12" y="8" width="2" height="9"/>
+        <rect x="1" y="17" width="2" height="2"/>
+        <rect x="13" y="17" width="2" height="2"/>
+        <rect x="4" y="17" width="8" height="2"/>
+        <rect x="4" y="19" width="3" height="12"/>
+        <rect x="9" y="19" width="3" height="12"/>
+        <rect x="3" y="31" width="4" height="1"/>
+        <rect x="9" y="31" width="4" height="1"/>
+      </g>
+      <g class="buco">
+        <rect x="6" y="9" width="2" height="1"/>
+        <rect x="9" y="15" width="1" height="2"/>
+        <rect x="5" y="24" width="1" height="1"/>
+        <rect x="10" y="27" width="1" height="2"/>
+      </g>
+      <g class="spostato">
+        <rect x="14" y="11" width="1" height="1"/>
+        <rect x="15" y="13" width="1" height="1"/>
+        <rect x="0" y="14" width="1" height="1"/>
+        <rect x="13" y="23" width="1" height="1"/>
+        <rect x="1" y="26" width="1" height="1"/>
+        <rect x="11" y="3" width="1" height="1"/>
+      </g>
+      <rect class="fetta" x="4" y="12" width="8" height="2"/>
+    </svg>
+
+    <h1>ContaminAzioni</h1>
+    <p class="login-separatore">* * *</p>
+
+    <!-- Sottotitolo che si scrive da solo (se cambi il testo, cambia anche "22ch" e "steps(22)" in login.css) -->
+    <p class="login-scrive">[ glitch as becoming ]</p>
+
+    <!-- I due campi: "for" collega l'etichetta al campo con lo stesso "id" -->
+    <div class="login-campo">
+      <label for="utente">User ID:</label>
+      <input id="utente" type="text" autocomplete="off">
+    </div>
+    <div class="login-campo">
+      <label for="parola">PassWord:</label>
+      <input id="parola" type="password" autocomplete="off">
+    </div>
+
+    <!-- Il pulsante è un link a "#negato": fa comparire il messaggio qui sotto -->
+    <a class="pulsante" href="#negato">Login</a>
+    <p class="login-negato" id="negato" role="alert">ACCESSO NEGATO — serve un invito</p>
+
+    <p class="login-nota">
+      <strong>NOTA:</strong> per entrare serve l'invito di chi fa già parte del collettivo.
+      Chiederlo non serve: le persone le scegliamo con cura.
+    </p>
+
+    <p class="login-link"><a href="info.html">Aiuto e contatti</a> · <a href="index.html">Home</a></p>
+
+    <!-- Numero di versione di questa pagina: aumentalo quando la modifichi -->
+    <p class="login-versione versione">Versione 8</p>
+  </main>
+
+</body>
+</html>
