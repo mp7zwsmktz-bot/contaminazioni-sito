@@ -1,33 +1,19 @@
-/*
-  SITO DI PROVA — stili (stile ContaminAzioni chiaro: grigio, bianco e nero)
-  Ogni blocco dice: "a questi elementi { dai queste caratteristiche }".
-  Prova a cambiare un colore, salva e ricarica la pagina per vedere l'effetto.
-*/
-
-/* ============================================================
-   COLORI E CARATTERI: cambiali qui e cambiano ovunque
-   ============================================================ */
 :root {
-  --carta: #f2f2f0;         /* fondo principale: grigio chiarissimo, quasi bianco */
+  --carta: #f2f2f0;
   --bianco: #ffffff;
-  --grigio-chiaro: #dddddb; /* fasce e riquadri chiari */
-  --grigio-medio: #a9a9a6;  /* dettagli e separatori */
-  --grigio: #62625f;        /* testi secondari (abbastanza scuro da leggersi bene) */
+  --grigio-chiaro: #dddddb;
+  --grigio-medio: #a9a9a6;
+  --grigio: #62625f;
   --grigio-scuro: #2e2e2c;
-  --nero: #111111;          /* testo e linee forti */
-  --linea: rgba(17, 17, 17, 0.22); /* linee sottili della griglia */
+  --nero: #111111;
+  --linea: rgba(17, 17, 17, 0.22);
 
-  /* Carattere "bastone" compatto, come nei poster.
-     Usa quelli già presenti nel computer: niente da scaricare. */
   --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: "Courier New", Courier, monospace;
 }
 
-/* ============================================================
-   BASE: tutta la pagina
-   ============================================================ */
 * {
-  box-sizing: border-box;  /* le misure includono anche bordi e spazi interni */
+  box-sizing: border-box;
 }
 
 body {
@@ -44,29 +30,22 @@ a {
   text-underline-offset: 3px;
 }
 
-/* Contorno visibile quando si naviga con la tastiera (tasto Tab) */
 a:focus-visible,
 input:focus-visible {
   outline: 2px solid var(--nero);
   outline-offset: 2px;
 }
 
-/* Titoli: grassetto e lettere "strette" come nei poster */
 h1, h2, h3 {
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1;
 }
 
-/* Quando si clicca un link del menu che porta a una sezione (#programma),
-   la sezione si ferma un po' più in basso, così non finisce sotto il menu fisso */
 section[id] {
   scroll-margin-top: 90px;
 }
 
-/* ============================================================
-   BARRA DI ANNUNCIO in cima (nera, scritta piccola)
-   ============================================================ */
 .annuncio {
   display: flex;
   justify-content: space-between;
@@ -90,19 +69,14 @@ section[id] {
   color: var(--carta);
 }
 
-/* Nella barra nera la censura è chiara, altrimenti sparirebbe */
 .annuncio .censura {
   background: repeating-linear-gradient(0deg, var(--grigio-chiaro) 0 3px, var(--grigio-medio) 3px 4px);
 }
 
-/* ============================================================
-   INTESTAZIONE: nome del festival e menu.
-   "sticky" = resta attaccata in alto mentre scorri la pagina
-   ============================================================ */
 header {
   position: sticky;
   top: 0;
-  z-index: 10;                 /* sta sopra al resto */
+  z-index: 10;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -137,14 +111,12 @@ nav a {
   letter-spacing: 0.08em;
 }
 
-/* La scheda in cui ti trovi (e quella sotto il mouse) è sottolineata */
 nav a:hover,
 nav a[aria-current="page"] {
   text-decoration: underline;
   text-decoration-thickness: 2px;
 }
 
-/* Il pulsante "Seguici" nel menu: riquadro con bordo nero */
 nav .nav-pulsante {
   padding: 6px 14px;
   border: 1px solid var(--nero);
@@ -156,15 +128,12 @@ nav .nav-pulsante:hover {
   text-decoration: none;
 }
 
-/* ============================================================
-   APERTURA (HOME): a sinistra il tema gigante, a destra la figura di pixel
-   ============================================================ */
 .hero {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;   /* due colonne: la prima un po' più larga */
-  min-height: calc(100vh - 110px);    /* quasi tutto lo schermo */
+  grid-template-columns: 1.4fr 1fr;
+  min-height: calc(100vh - 110px);
   border-bottom: 1px solid var(--nero);
-  /* Linee sottili a griglia, disegnate con due sfumature "a scatto" */
+
   background-image:
     linear-gradient(var(--linea) 1px, transparent 1px),
     linear-gradient(90deg, var(--linea) 1px, transparent 1px);
@@ -174,12 +143,11 @@ nav .nav-pulsante:hover {
 .hero-testo {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;     /* coordinate in alto, titolo in basso */
+  justify-content: space-between;
   gap: 48px;
   padding: 24px;
 }
 
-/* Le coordinate in alto a sinistra, come nel poster */
 .coordinate {
   margin: 0;
   font-family: var(--font-mono);
@@ -188,7 +156,6 @@ nav .nav-pulsante:hover {
   text-transform: uppercase;
 }
 
-/* Piccola scritta sopra il titolo gigante */
 .hero-sopra {
   margin: 0 0 8px;
   font-family: var(--font-mono);
@@ -198,16 +165,14 @@ nav .nav-pulsante:hover {
   color: var(--grigio);
 }
 
-/* Il tema gigante: CORPO */
 .hero h1 {
   margin: 0;
-  font-size: clamp(80px, 15vw, 240px);   /* si adatta alla larghezza dello schermo */
+  font-size: clamp(80px, 15vw, 240px);
   letter-spacing: -0.07em;
   line-height: 0.82;
   text-transform: uppercase;
 }
 
-/* La riga sotto il titolo */
 .hero-sotto {
   margin: 16px 0 0;
   font-size: 15px;
@@ -216,7 +181,6 @@ nav .nav-pulsante:hover {
   letter-spacing: 0.08em;
 }
 
-/* Colonna destra con la figura */
 .hero-figura {
   position: relative;
   display: flex;
@@ -224,10 +188,9 @@ nav .nav-pulsante:hover {
   justify-content: center;
   padding: 40px 24px;
   border-left: 1px solid var(--nero);
-  background: rgba(255, 255, 255, 0.45);   /* un velo bianco, un po' più chiaro del fondo */
+  background: rgba(255, 255, 255, 0.45);
 }
 
-/* Le "×" agli angoli in alto della colonna, come nei poster */
 .hero-figura::before,
 .hero-figura::after {
   content: "×";
@@ -240,23 +203,17 @@ nav .nav-pulsante:hover {
 .hero-figura::before { left: 14px; }
 .hero-figura::after  { right: 14px; }
 
-/* ============================================================
-   FIGURA DI PIXEL (il "corpo")
-   È un disegno SVG fatto di quadratini. Ogni tanto la figura salta
-   e una "fetta" del busto scivola di lato: è il corpo contaminato.
-   ============================================================ */
 .figura {
   height: min(68vh, 600px);
   width: auto;
-  shape-rendering: crispEdges;   /* bordi netti, niente sfumature: veri pixel */
+  shape-rendering: crispEdges;
   animation: pixel-scatto 6s infinite steps(1);
 }
 
 .figura .pieno   { fill: var(--nero); }
-.figura .spostato { fill: var(--grigio-medio); }  /* pixel "fuggiti" dal corpo */
-.figura .buco    { fill: var(--carta); }          /* pixel mancanti */
+.figura .spostato { fill: var(--grigio-medio); }
+.figura .buco    { fill: var(--carta); }
 
-/* La fetta che scivola: 1px qui vale un quadratino intero del disegno */
 .figura .fetta {
   fill: var(--grigio-scuro);
   animation: fetta-scivola 3.5s infinite steps(1);
@@ -271,7 +228,6 @@ nav .nav-pulsante:hover {
   72%      { transform: none; }
 }
 
-/* Ogni tanto tutta la figura "salta" di lato, come un glitch */
 @keyframes pixel-scatto {
   0%, 100% { transform: none; }
   70%      { transform: translateX(-8px); }
@@ -279,7 +235,6 @@ nav .nav-pulsante:hover {
   72%      { transform: none; }
 }
 
-/* Su schermi stretti (telefono, tablet) le due colonne vanno una sotto l'altra */
 @media (max-width: 800px) {
   .hero {
     grid-template-columns: 1fr;
@@ -295,20 +250,15 @@ nav .nav-pulsante:hover {
   }
 }
 
-/* ============================================================
-   FASCIA GRIGIA CHE SCORRE
-   Il testo è scritto due volte di fila: quando la prima metà è uscita
-   a sinistra, l'animazione riparte da capo e non si vede lo stacco.
-   ============================================================ */
 .nastro {
-  overflow: hidden;            /* nasconde il testo che esce dai bordi */
+  overflow: hidden;
   background: var(--grigio-chiaro);
   border-bottom: 1px solid var(--nero);
 }
 
 .nastro-testo {
   display: inline-flex;
-  white-space: nowrap;         /* tutto su una riga */
+  white-space: nowrap;
   padding: 10px 0;
   font-size: 24px;
   font-weight: 700;
@@ -326,26 +276,20 @@ nav .nav-pulsante:hover {
   to   { transform: translateX(-50%); }
 }
 
-/* ============================================================
-   SEZIONI DI CONTENUTO
-   ============================================================ */
 main section {
   padding: 72px 24px;
   border-bottom: 1px solid var(--nero);
 }
 
-/* Contenitore centrale: largo al massimo 1200px */
 .contenuto {
   max-width: 1200px;
   margin: 0 auto;
 }
 
-/* Sezione bianca (per alternare con il grigio chiarissimo del fondo) */
 .bianca {
   background: var(--bianco);
 }
 
-/* Intestazione di ogni sezione: titolo a sinistra, numero a destra, linea sotto */
 .sezione-titolo {
   display: flex;
   justify-content: space-between;
@@ -362,7 +306,6 @@ main section {
   font-size: clamp(36px, 6vw, 72px);
 }
 
-/* Etichetta piccola, es. "01 / 04" o "× Prossima edizione" */
 .etichetta {
   margin: 0;
   font-family: var(--font-mono);
@@ -372,15 +315,11 @@ main section {
   color: var(--grigio);
 }
 
-/* Testo piccolo e grigio */
 .nota {
   color: var(--grigio);
   font-size: 15px;
 }
 
-/* ============================================================
-   IL TEMA: testo su due colonne (frase grande a sinistra, testo a destra)
-   ============================================================ */
 .due-colonne {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
@@ -405,10 +344,6 @@ main section {
   }
 }
 
-/* ============================================================
-   LINE-UP: nomi in fila che vanno a capo da soli.
-   I nomi non sono ancora annunciati, quindi sono "censurati".
-   ============================================================ */
 .lineup {
   display: flex;
   flex-wrap: wrap;
@@ -418,25 +353,19 @@ main section {
   font-size: clamp(26px, 4.5vw, 56px);
 }
 
-/* Le × tra un nome e l'altro */
 .lineup .sep {
   color: var(--grigio-medio);
   font-weight: 700;
 }
 
-/* Ogni barra parte in un momento diverso, così non sfarfallano tutte insieme
-   (un ritardo negativo = l'animazione è già "avanti" di qualche secondo) */
 .lineup .censura:nth-of-type(2n),
 .lineup .censura:nth-of-type(2n)::before { animation-delay: -1.3s; }
 .lineup .censura:nth-of-type(3n),
 .lineup .censura:nth-of-type(3n)::after  { animation-delay: -2.1s; }
 .lineup .censura:nth-of-type(5n)::before { animation-delay: -0.7s; }
 
-/* ============================================================
-   PROGRAMMA: righe con data, formato, titolo e luogo
-   ============================================================ */
 .programma {
-  list-style: none;            /* toglie i pallini dell'elenco */
+  list-style: none;
   margin: 0;
   padding: 0;
   border-top: 1px solid var(--nero);
@@ -444,7 +373,7 @@ main section {
 
 .riga-programma {
   display: grid;
-  grid-template-columns: 140px 170px 1fr 140px;  /* larghezza delle 4 colonne */
+  grid-template-columns: 140px 170px 1fr 140px;
   align-items: center;
   gap: 16px;
   padding: 20px 12px;
@@ -457,11 +386,10 @@ main section {
   font-weight: bold;
 }
 
-/* Il formato in un riquadrino con bordo */
 .formato {
   justify-self: start;
   padding: 2px 10px;
-  border: 1px solid currentColor;  /* bordo dello stesso colore del testo */
+  border: 1px solid currentColor;
   font-family: var(--font-mono);
   font-size: 13px;
   text-transform: uppercase;
@@ -478,7 +406,6 @@ main section {
   color: var(--grigio);
 }
 
-/* Passandoci sopra col mouse, la riga si inverte: fondo nero, testo chiaro */
 .riga-programma:hover {
   background: var(--nero);
   color: var(--carta);
@@ -492,14 +419,13 @@ main section {
   background: repeating-linear-gradient(0deg, var(--grigio-chiaro) 0 3px, var(--grigio-medio) 3px 4px);
 }
 
-/* Su telefono: data e formato sulla prima riga, titolo e luogo sotto */
 @media (max-width: 700px) {
   .riga-programma {
     grid-template-columns: 1fr 1fr;
   }
 
   .titolo-evento {
-    grid-column: 1 / -1;      /* occupa tutta la larghezza */
+    grid-column: 1 / -1;
   }
 
   .luogo {
@@ -508,34 +434,27 @@ main section {
   }
 }
 
-/* ============================================================
-   FORMATI: riquadri immagine di forme diverse
-   (orizzontale, verticale e striscia sottile)
-   ============================================================ */
 .formati {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 32px 24px;
 }
 
-/* Il primo riquadro è largo due colonne */
 .formati .largo {
   grid-column: span 2;
 }
 
-/* L'ultimo è una striscia larga quanto tutta la griglia */
 .formati .striscia {
   grid-column: 1 / -1;
 }
 
-/* Il riquadro grigio che sta al posto della foto (finché non ci sono foto vere) */
 .immagine {
   display: flex;
   align-items: center;
   justify-content: center;
   border: 1px solid var(--nero);
   background-color: var(--grigio-chiaro);
-  /* puntini a griglia, come pixel */
+
   background-image: radial-gradient(rgba(17, 17, 17, 0.18) 1px, transparent 1px);
   background-size: 10px 10px;
   font-family: var(--font-mono);
@@ -544,7 +463,6 @@ main section {
   text-transform: uppercase;
 }
 
-/* aspect-ratio = proporzioni del riquadro (larghezza / altezza) */
 .immagine-orizzontale { aspect-ratio: 16 / 9; }
 .immagine-verticale   { aspect-ratio: 4 / 5; }
 .immagine-striscia    { aspect-ratio: 36 / 10; }
@@ -558,7 +476,6 @@ main section {
   margin: 0;
 }
 
-/* Il numerino "01 / 03" sopra il titolo della scheda */
 .scheda .etichetta {
   margin-top: 12px;
 }
@@ -573,13 +490,10 @@ main section {
   }
 
   .immagine-striscia {
-    aspect-ratio: 16 / 9;   /* su telefono una striscia sottile sarebbe troppo bassa */
+    aspect-ratio: 16 / 9;
   }
 }
 
-/* ============================================================
-   PAGINA INFORMAZIONI: titolo grande e tabella a righe
-   ============================================================ */
 .pagina-titolo h1 {
   margin: 12px 0 0;
   font-size: clamp(56px, 12vw, 180px);
@@ -593,7 +507,7 @@ main section {
 
 .riga-info {
   display: grid;
-  grid-template-columns: 260px 1fr;  /* titolo a sinistra, contenuto a destra */
+  grid-template-columns: 260px 1fr;
   gap: 16px;
   padding: 28px 0;
   border-bottom: 1px solid var(--linea);
@@ -608,16 +522,12 @@ main section {
   margin: 0 0 6px;
 }
 
-/* Su schermi stretti (telefono) titolo e contenuto vanno uno sotto l'altro */
 @media (max-width: 600px) {
   .riga-info {
     grid-template-columns: 1fr;
   }
 }
 
-/* ============================================================
-   PULSANTE
-   ============================================================ */
 .pulsante {
   display: inline-block;
   margin-top: 24px;
@@ -637,9 +547,6 @@ main section {
   color: var(--nero);
 }
 
-/* ============================================================
-   PIÈ DI PAGINA (nero, unica parte scura del sito)
-   ============================================================ */
 footer {
   padding: 56px 24px 24px;
   background: var(--nero);
@@ -647,7 +554,6 @@ footer {
   font-size: 15px;
 }
 
-/* Colonne di link: si mettono una sotto l'altra quando lo spazio non basta */
 .footer-colonne {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -677,10 +583,9 @@ footer a:hover {
   text-decoration: underline;
 }
 
-/* La scritta gigante grigio scuro in fondo */
 .footer-marchio {
   margin: 56px 0 16px;
-  overflow: hidden;            /* se è troppo larga, il pezzo in più non si vede */
+  overflow: hidden;
   white-space: nowrap;
   font-size: clamp(48px, 12vw, 190px);
   font-weight: 700;
@@ -708,22 +613,13 @@ footer a:hover {
   color: var(--bianco);
 }
 
-/* ============================================================
-   DATE E NOMI CENSURATI (effetto "glitch")
-   Quello che non sappiamo ancora è coperto da una barra nera
-   a righe che ogni tanto "salta" e lascia intravedere pezzi di testo.
-   Nell'HTML si usa così:
-   <span class="censura" data-testo="?? — ??">?? — ??</span>
-   ============================================================ */
-
-/* La barra nera */
 .censura {
-  position: relative;          /* serve per sovrapporre i due strati qui sotto */
+  position: relative;
   display: inline-block;
   padding: 2px 12px;
-  /* nero con righe sottili, come uno schermo vecchio */
+
   background: repeating-linear-gradient(0deg, var(--nero) 0 3px, var(--grigio-scuro) 3px 4px);
-  color: transparent;          /* il testo c'è ma non si vede: è "censurato" */
+  color: transparent;
   font-family: var(--font-mono);
   font-weight: bold;
   letter-spacing: 2px;
@@ -731,18 +627,16 @@ footer a:hover {
   animation: censura-scossa 4s infinite steps(1);
 }
 
-/* Due copie del testo sopra la barra (una nera su chiaro, una bianca su grigio).
-   Restano nascoste quasi sempre e compaiono solo a "strisce" per un attimo. */
 .censura::before,
 .censura::after {
-  content: attr(data-testo);   /* prende il testo dall'attributo data-testo */
+  content: attr(data-testo);
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
   padding: 2px 12px;
-  clip-path: inset(100% 0 0 0); /* "ritaglio" vuoto = invisibile */
+  clip-path: inset(100% 0 0 0);
 }
 
 .censura::before {
@@ -757,8 +651,6 @@ footer a:hover {
   animation: censura-glitch-b 3.7s infinite steps(1);
 }
 
-/* Scossa di tutta la barra: ferma quasi sempre, ogni tanto uno scatto.
-   "steps(1)" fa saltare da un fotogramma all'altro senza movimento fluido. */
 @keyframes censura-scossa {
   0%, 100% { transform: none; }
   40%      { transform: translateX(3px) skewX(-10deg); }
@@ -768,8 +660,6 @@ footer a:hover {
   81%      { transform: none; }
 }
 
-/* Strisce chiare: "inset(sopra destra sotto sinistra)" decide quale
-   fetta orizzontale si vede, translateX la sposta di lato */
 @keyframes censura-glitch-a {
   0%, 100% { clip-path: inset(100% 0 0 0); transform: none; }
   10%      { clip-path: inset(10% 0 60% 0); transform: translateX(-5px); }
@@ -779,7 +669,6 @@ footer a:hover {
   62%      { clip-path: inset(100% 0 0 0); transform: none; }
 }
 
-/* Strisce grigie: stessi trucchi, tempi diversi, così non si ripete uguale */
 @keyframes censura-glitch-b {
   0%, 100% { clip-path: inset(100% 0 0 0); transform: none; }
   30%      { clip-path: inset(60% 0 10% 0); transform: translateX(5px); }
@@ -789,11 +678,6 @@ footer a:hover {
   87%      { clip-path: inset(100% 0 0 0); transform: none; }
 }
 
-/* ============================================================
-   MOVIMENTO RIDOTTO
-   Chi ha impostato "riduci movimento" nel computer o nel telefono
-   vede tutto fermo: niente scatti, niente scorrimento.
-   ============================================================ */
 @media (prefers-reduced-motion: reduce) {
   .censura,
   .censura::before,
@@ -805,8 +689,6 @@ footer a:hover {
   }
 }
 
-/* Testo invisibile a schermo ma letto dai lettori vocali per non vedenti
-   (così non sentono "punto di domanda punto di domanda..." ma "Date da definire") */
 .solo-lettori {
   position: absolute;
   width: 1px;

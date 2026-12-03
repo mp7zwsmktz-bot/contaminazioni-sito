@@ -1,14 +1,6 @@
-/*
-  SITO DI PROVA — stili della sola pagina login.html
-  I colori (--nero, --carta, --grigio, ...) arrivano da style.css, che la pagina carica prima di questo.
-  Qui ci sono solo classi che iniziano con "login-": non toccano le altre pagine.
-  Questa pagina è volutamente scura (schermo "da terminale"), in bianco, grigio e nero.
-*/
-
-/* Tutta la pagina: schermo nero con la griglia di linee chiare, contenuto al centro */
 .login-pagina {
-  /* Colori usati solo qui */
-  --login-linea: rgba(242, 242, 240, 0.25);   /* linee chiare semitrasparenti */
+
+  --login-linea: rgba(242, 242, 240, 0.25);
 
   min-height: 100vh;
   margin: 0;
@@ -26,13 +18,10 @@
   animation: login-sfarfallio 7s infinite steps(1);
 }
 
-/* I link su fondo nero devono essere chiari */
 .login-pagina a {
   color: var(--carta);
 }
 
-/* Righe orizzontali sottili sopra tutto, come un vecchio monitor.
-   pointer-events: none = non bloccano i clic */
 .login-pagina::after {
   content: "";
   position: fixed;
@@ -44,7 +33,6 @@
   background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.25) 0 2px, transparent 2px 4px);
 }
 
-/* Ogni tanto lo schermo "sfarfalla" per un istante */
 @keyframes login-sfarfallio {
   0%, 100% { opacity: 1; }
   50%      { opacity: 0.85; }
@@ -53,7 +41,6 @@
   53%      { opacity: 1; }
 }
 
-/* Il riquadro centrale con bordo chiaro sottile */
 .login-box {
   position: relative;
   width: 100%;
@@ -64,7 +51,6 @@
   text-align: center;
 }
 
-/* Le "×" negli angoli in alto del riquadro, come nei poster */
 .login-box::before,
 .login-box::after {
   content: "×";
@@ -77,8 +63,6 @@
 .login-box::before { left: 10px; }
 .login-box::after  { right: 10px; }
 
-/* La figura di pixel della home, in piccolo e a colori invertiti
-   (il corpo è chiaro perché lo sfondo è nero) */
 .login-box .figura {
   height: 110px;
 }
@@ -88,7 +72,6 @@
 .login-box .figura .spostato { fill: var(--grigio); }
 .login-box .figura .fetta    { fill: var(--grigio-medio); }
 
-/* Titolo */
 .login-box h1 {
   margin: 16px 0 4px;
   font-family: var(--font);
@@ -96,17 +79,12 @@
   letter-spacing: -0.05em;
 }
 
-/* La riga di asterischi sotto il titolo */
 .login-separatore {
   margin: 8px 0;
   color: var(--grigio-medio);
   letter-spacing: 0.5em;
 }
 
-/* Sottotitolo che si "scrive da solo", una lettera alla volta.
-   Funziona così: la larghezza parte da 0 e arriva a 22ch
-   (ch = larghezza di un carattere; il testo ha 22 caratteri)
-   a scatti, uno per lettera: steps(22). */
 .login-scrive {
   display: inline-block;
   width: 22ch;
@@ -114,7 +92,7 @@
   overflow: hidden;
   white-space: nowrap;
   color: var(--grigio-chiaro);
-  border-right: 2px solid var(--carta);   /* il cursore */
+  border-right: 2px solid var(--carta);
   animation:
     login-scrivi 2.2s steps(22) 0.5s both,
     login-cursore 0.8s steps(1) infinite;
@@ -125,12 +103,10 @@
   to   { width: 22ch; }
 }
 
-/* Il cursore lampeggia */
 @keyframes login-cursore {
   50% { border-right-color: transparent; }
 }
 
-/* Campi User ID e PassWord: etichetta sopra il campo */
 .login-campo {
   margin: 0 0 16px;
   text-align: left;
@@ -154,13 +130,10 @@
   outline: none;
 }
 
-/* Quando ci clicchi dentro, il bordo diventa chiaro */
 .login-campo input:focus {
   border-color: var(--carta);
 }
 
-/* Il pulsante Login: riusa la classe "pulsante" di style.css,
-   ma qui è chiaro su nero e largo tutto */
 .login-box .pulsante {
   display: block;
   margin-top: 8px;
@@ -174,9 +147,6 @@
   color: var(--carta);
 }
 
-/* MESSAGGIO "ACCESSO NEGATO"
-   È nascosto. Compare solo quando l'indirizzo finisce con #negato,
-   cioè dopo aver cliccato "Login" (":target" = l'elemento a cui punta il link). */
 .login-negato {
   display: none;
   margin: 16px 0 0;
@@ -184,14 +154,13 @@
   background: var(--carta);
   color: var(--nero);
   font-weight: bold;
-  animation: censura-scossa 1.5s infinite steps(1);  /* lo scatto glitch di style.css */
+  animation: censura-scossa 1.5s infinite steps(1);
 }
 
 .login-negato:target {
   display: block;
 }
 
-/* La nota sull'invito */
 .login-nota {
   margin: 24px 0 16px;
   font-size: 14px;
@@ -204,7 +173,6 @@
   color: var(--carta);
 }
 
-/* Link in basso (Aiuto, Home) */
 .login-link {
   margin: 0;
   font-size: 14px;
@@ -215,28 +183,20 @@
   font-size: 12px;
 }
 
-/* TESTI NON CLICCABILI
-   Sui testi normali: freccia al posto della "I" da scrittura (cursor: default)
-   e niente lineetta lampeggiante (caret-color: transparent la rende invisibile).
-   Il testo resta selezionabile: si può copiare e incollare. */
 .login-pagina {
   cursor: default;
   caret-color: transparent;
 }
 
-/* Nei campi dove si scrive, invece, tutto torna normale:
-   "I" da scrittura e lineetta chiara */
 .login-campo input {
   cursor: text;
   caret-color: var(--carta);
 }
 
-/* Sui link e sul pulsante: la manina */
 .login-pagina a {
   cursor: pointer;
 }
 
-/* Chi ha "riduci movimento" attivo vede tutto fermo e il testo già scritto */
 @media (prefers-reduced-motion: reduce) {
   .login-pagina,
   .login-scrive,

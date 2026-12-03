@@ -1,21 +1,14 @@
 <!DOCTYPE html>
-<!--
-  SITO DI PROVA — pagina extra di "login" (solo scenografia)
-  Non è collegata dalle altre pagine: ci si arriva scrivendo /login.html nell'indirizzo.
-  ATTENZIONE: non è un vero login. I campi non vengono inviati né salvati da nessuna parte
-  (non c'è un modulo "form"): il pulsante mostra solo il messaggio "accesso negato".
--->
+
 <html lang="it">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- NON INDICIZZARE: come le altre pagine di prova, i motori di ricerca non la mostrano -->
+
   <meta name="robots" content="noindex, nofollow">
 
-  <!-- Titolo nella scheda del browser, scritto con caratteri "larghi" giapponesi per l'effetto retrò -->
   <title>ＣｏｎｔａｍｉｎＡｚｉｏｎｉ　／　Ｌｏｇｉｎ</title>
 
-  <!-- Prima gli stili comuni (colori, pulsante, animazioni), poi quelli solo di questa pagina -->
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="login.css">
 </head>
@@ -23,7 +16,6 @@
 
   <main class="login-box">
 
-    <!-- La figura di pixel della home, in piccolo (stessi quadratini, colori invertiti in login.css) -->
     <svg class="figura" viewBox="0 0 16 32" aria-hidden="true">
       <g class="pieno">
         <rect x="6" y="1" width="4" height="5"/>
@@ -59,10 +51,8 @@
     <h1>ContaminAzioni</h1>
     <p class="login-separatore">* * *</p>
 
-    <!-- Sottotitolo che si scrive da solo (se cambi il testo, cambia anche "22ch" e "steps(22)" in login.css) -->
     <p class="login-scrive">[ glitch as becoming ]</p>
 
-    <!-- I due campi: "for" collega l'etichetta al campo con lo stesso "id" -->
     <div class="login-campo">
       <label for="utente">User ID:</label>
       <input id="utente" type="text" autocomplete="off">
@@ -72,7 +62,6 @@
       <input id="parola" type="password" autocomplete="off">
     </div>
 
-    <!-- Il pulsante è un link a "#negato": fa comparire il messaggio qui sotto -->
     <a class="pulsante" href="#negato">Login</a>
     <p class="login-negato" id="negato" role="alert">ACCESSO NEGATO — serve un invito</p>
 
@@ -83,7 +72,6 @@
 
     <p class="login-link"><a href="info.html">Aiuto e contatti</a> · <a href="index.html">Home</a></p>
 
-    <!-- Numero di versione di questa pagina: aumentalo quando la modifichi -->
     <p class="login-versione versione">Versione 8</p>
   </main>
 
