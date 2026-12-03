@@ -43,7 +43,7 @@ h1, h2, h3 {
 }
 
 section[id] {
-  scroll-margin-top: 90px;
+  scroll-margin-top: 130px;
 }
 
 .annuncio {
@@ -126,6 +126,46 @@ nav .nav-pulsante:hover {
   background: var(--nero);
   color: var(--carta);
   text-decoration: none;
+}
+
+.sottomenu {
+  flex-basis: calc(100% + 48px);
+  margin: 0 -24px -6px;
+  padding: 8px 24px 0;
+  border-top: 1px solid var(--linea);
+  gap: 6px 20px;
+}
+
+.sottomenu-titolo {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--grigio);
+}
+
+.sottomenu a {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--grigio-scuro);
+}
+
+.sottomenu a::before {
+  content: "↓ ";
+}
+
+@media (max-width: 600px) {
+  .sottomenu-titolo {
+    display: none;
+  }
+
+  .sottomenu {
+    gap: 6px 14px;
+  }
+
+  section[id] {
+    scroll-margin-top: 150px;
+  }
 }
 
 .hero {
