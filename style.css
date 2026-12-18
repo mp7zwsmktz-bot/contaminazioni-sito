@@ -956,29 +956,23 @@ main section {
   list-style: none;
   margin: 0 0 24px;
   padding: 0;
-  columns: 3;
-  column-gap: 16px;
-}
-
-.galleria li {
-  break-inside: avoid;
-  margin-bottom: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
 }
 
 .galleria img {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
 }
 
 @media (max-width: 700px) {
   .galleria {
-    columns: 2;
-    column-gap: 8px;
-  }
-
-  .galleria li {
-    margin-bottom: 8px;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
   }
 }
 
@@ -1015,6 +1009,153 @@ main section {
   font-family: var(--font-mono);
   font-size: 13px;
   color: var(--grigio);
+}
+
+.anteprima-foto {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--nero);
+}
+
+.striscia-foto {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.striscia-foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+@media (max-width: 600px) {
+  .striscia-foto {
+    gap: 8px;
+  }
+}
+
+.galleria a,
+.striscia-foto a {
+  display: block;
+}
+
+.galleria a:hover img,
+.striscia-foto a:hover img,
+.anteprima:hover .anteprima-foto {
+  filter: brightness(0.8);
+}
+
+.visore {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100vh;
+  max-height: 100vh;
+  margin: 0;
+  padding: 56px 72px 24px;
+  border: 0;
+  background: var(--nero);
+  color: var(--carta);
+}
+
+.visore::backdrop {
+  background: var(--nero);
+}
+
+.visore-figura {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 100%;
+  margin: 0;
+}
+
+.visore-foto {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100% - 60px);
+  object-fit: contain;
+}
+
+.visore-didascalia {
+  max-width: 70ch;
+  text-align: center;
+  font-size: 15px;
+}
+
+.visore-conta {
+  position: absolute;
+  top: 16px;
+  left: 24px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--grigio-medio);
+}
+
+.visore button {
+  position: absolute;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--carta);
+  background: var(--nero);
+  color: var(--carta);
+  font: 700 15px var(--font);
+  cursor: pointer;
+}
+
+.visore button:hover {
+  background: var(--carta);
+  color: var(--nero);
+}
+
+.visore button:focus-visible {
+  outline: 2px solid var(--carta);
+  outline-offset: 2px;
+}
+
+.visore-chiudi {
+  top: 8px;
+  right: 16px;
+}
+
+.visore-prima,
+.visore-dopo {
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+}
+
+.visore-prima {
+  left: 12px;
+}
+
+.visore-dopo {
+  right: 12px;
+}
+
+@media (max-width: 700px) {
+  .visore {
+    padding: 56px 12px 72px;
+  }
+
+  .visore-prima,
+  .visore-dopo {
+    top: auto;
+    bottom: 12px;
+    transform: none;
+  }
 }
 
 footer {
