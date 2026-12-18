@@ -147,18 +147,28 @@
   color: var(--carta);
 }
 
-.login-negato {
-  display: none;
-  margin: 16px 0 0;
+.login-spento {
+  margin: 0 0 20px;
   padding: 8px;
   background: var(--carta);
   color: var(--nero);
   font-weight: bold;
-  animation: censura-scossa 1.5s infinite steps(1);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
-.login-negato:target {
-  display: block;
+.login-campo input:disabled {
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+.login-box .pulsante:disabled {
+  width: 100%;
+  font-family: var(--font-mono);
+  background: transparent;
+  color: var(--grigio-medio);
+  border: 1px dashed var(--grigio-medio);
+  cursor: not-allowed;
 }
 
 .login-nota {
@@ -199,8 +209,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .login-pagina,
-  .login-scrive,
-  .login-negato {
+  .login-scrive {
     animation: none;
   }
 }
