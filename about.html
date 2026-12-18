@@ -11,14 +11,21 @@
 </head>
 <body>
 
+  <a class="salta" href="#contenuto">Salta al contenuto</a>
+
   <div class="annuncio">
     <p>
-      × Prossima edizione:
+      <span aria-hidden="true">×</span> Prossima edizione:
       <span class="censura" data-testo="??.?? — ??.??" aria-hidden="true">??.?? — ??.??</span>
       <span class="solo-lettori">date da definire</span>
       · Milano
     </p>
-    <a href="2027.html">Contaminazioni 2027 →</a>
+    <a href="2027.html">Contaminazioni 2027 <span aria-hidden="true">→</span></a>
+
+    <label class="ferma">
+      <input type="checkbox" id="ferma-animazioni">
+      Ferma le animazioni
+    </label>
   </div>
 
   <header>
@@ -33,11 +40,11 @@
     </nav>
   </header>
 
-  <main>
+  <main id="contenuto" tabindex="-1">
 
     <section class="pagina-titolo bianca">
       <div class="contenuto">
-        <p class="etichetta">× Associazione ContaminAzioni</p>
+        <p class="etichetta"><span aria-hidden="true">×</span> Associazione ContaminAzioni</p>
         <h1>About</h1>
       </div>
     </section>
@@ -193,9 +200,9 @@
     </div>
     <p class="footer-marchio" aria-hidden="true">ContaminAzioni</p>
     <div class="footer-fondo">
-      <p>ContaminAzioni Festival — Digital Arts, Performance &amp; Electronic Music</p>
+      <p>ContaminAzioni Festival — <span lang="en">Digital Arts, Performance &amp; Electronic Music</span></p>
 
-      <p class="versione">Versione 10</p>
+      <p class="versione">Versione 11</p>
     </div>
   </footer>
 

@@ -31,9 +31,59 @@ a {
 }
 
 a:focus-visible,
-input:focus-visible {
+input:focus-visible,
+label:focus-within {
   outline: 2px solid var(--nero);
   outline-offset: 2px;
+}
+
+.annuncio a:focus-visible,
+.annuncio label:focus-within,
+.banda-nera a:focus-visible,
+footer a:focus-visible {
+  outline-color: var(--carta);
+}
+
+main:focus {
+  outline: none;
+}
+
+.salta {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  padding: 12px 16px;
+  background: var(--carta);
+  color: var(--nero);
+  font-weight: 700;
+  transform: translateY(-120%);
+}
+
+.salta:focus {
+  transform: none;
+}
+
+.ferma {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  cursor: pointer;
+}
+
+.ferma input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--carta);
+  cursor: pointer;
+}
+
+body:has(#ferma-animazioni:checked) *,
+body:has(#ferma-animazioni:checked) *::before,
+body:has(#ferma-animazioni:checked) *::after {
+  animation-play-state: paused !important;
 }
 
 h1, h2, h3 {
@@ -67,6 +117,10 @@ section[id] {
 
 .annuncio a {
   color: var(--carta);
+}
+
+.annuncio > a {
+  margin-left: auto;
 }
 
 .annuncio .censura {
@@ -218,11 +272,17 @@ nav .nav-pulsante:hover {
   }
 
   nav.menu .nav-pulsante {
-    padding: 6px 12px;
+    padding: 12px 14px;
+  }
+
+  .logo {
+    display: inline-block;
+    padding: 6px 0;
   }
 
   .sezione-menu {
     margin-bottom: 0;
+    min-width: 0;
   }
 
   .sezione-menu-titolo,
@@ -408,6 +468,12 @@ main section {
   border-bottom: 1px solid var(--nero);
 }
 
+.coordinate,
+.hero h1,
+.sezione-titolo h2 {
+  overflow-wrap: anywhere;
+}
+
 .sezione-titolo + .tabella-info,
 .sezione-titolo + .programma,
 .sezione-titolo + .lista-nomi {
@@ -560,6 +626,7 @@ main section {
   font-size: 13px;
   color: var(--grigio);
   text-transform: uppercase;
+  color: var(--grigio-scuro);
 }
 
 .immagine-orizzontale { aspect-ratio: 16 / 9; }
