@@ -1,15 +1,19 @@
 <!DOCTYPE html>
-
 <html lang="it">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <title>About — ContaminAzioni Festival</title>
   <link rel="stylesheet" href="style.css">
+  <script src="comune.js"></script>
+  <script src="effetti.js" defer></script>
+  <script type="speculationrules">
+  {"prerender":[{"where":{"and":[{"selector_matches":"a[href$='.html']"},{"not":{"selector_matches":"a[href='index.html']"}}]},"eagerness":"moderate"}],
+   "prefetch":[{"where":{"selector_matches":"a[href='index.html']"},"eagerness":"moderate"}]}
+  </script>
 </head>
-<body>
+<body class="pag-about">
 
   <a class="salta" href="#contenuto">Salta al contenuto</a>
 
@@ -30,10 +34,12 @@
 
   <header>
     <a class="logo" href="index.html">ContaminAzioni</a>
-    <nav class="menu" aria-label="Pagine del sito">
+    <button type="button" class="menu-apri" popovertarget="menu">Menu</button>
+    <nav class="menu" id="menu" popover aria-label="Pagine del sito">
+      <button type="button" class="menu-chiudi" popovertarget="menu" popovertargetaction="hide">Chiudi</button>
       <a href="index.html">Home</a>
       <a href="2027.html">2027</a>
-      <a href="2026.html">Archivio 2026</a>
+      <a href="2026.html">2026</a>
       <a href="galleria.html">Galleria</a>
       <a href="about.html" aria-current="page">About</a>
       <a class="nav-pulsante" href="https://www.instagram.com/contaminazioni.festival/">Seguici</a>
@@ -49,7 +55,17 @@
       </div>
     </section>
 
-    <section>
+    <nav class="sottomenu" aria-label="In questa pagina">
+      <div class="contenuto">
+        <span class="sottomenu-titolo" aria-hidden="true">In questa pagina</span>
+          <a href="#chi-siamo">Chi siamo</a>
+          <a href="#team">Il team</a>
+          <a href="#collabora">Collabora con noi</a>
+          <a href="#contatti">Contattaci</a>
+      </div>
+    </nav>
+
+    <section id="chi-siamo">
       <div class="contenuto">
         <div class="sezione-titolo">
           <h2>Chi siamo</h2>
@@ -70,22 +86,22 @@
         </div>
         <ul class="team">
           <li>
-            <span class="immagine immagine-verticale">[ foto ]</span>
+            <img src="img/team/team-01.webp" alt="Descrizione" width="800" height="1000" loading="lazy">
             <h3>Nome Cognome</h3>
             <p class="etichetta">Ruolo</p>
           </li>
           <li>
-            <span class="immagine immagine-verticale">[ foto ]</span>
+            <img src="img/team/team-02.webp" alt="Descrizione" width="650" height="813" loading="lazy">
             <h3>Nome Cognome</h3>
             <p class="etichetta">Ruolo</p>
           </li>
           <li>
-            <span class="immagine immagine-verticale">[ foto ]</span>
+            <img src="img/team/team-03.webp" alt="Descrizione" width="800" height="1000" loading="lazy">
             <h3>Nome Cognome</h3>
             <p class="etichetta">Ruolo</p>
           </li>
           <li>
-            <span class="immagine immagine-verticale">[ foto ]</span>
+            <img src="img/team/team-04.webp" alt="Descrizione" width="800" height="1000" loading="lazy">
             <h3>Nome Cognome</h3>
             <p class="etichetta">Ruolo</p>
           </li>
@@ -109,7 +125,6 @@
           <h2>Collabora con noi</h2>
         </div>
         <div class="moduli">
-
         <div class="modulo" id="partner">
           <p class="etichetta">Modulo in arrivo</p>
           <h3>Partner e sponsor</h3>
@@ -122,7 +137,6 @@
           </ul>
           <p>Nel frattempo scrivici a <a href="mailto:info@esempio.it">info@esempio.it</a>.</p>
         </div>
-
         <div class="modulo" id="volontari">
           <p class="etichetta">Modulo in arrivo</p>
           <h3>Volontari</h3>
@@ -145,7 +159,6 @@
           <h2>Contattaci</h2>
         </div>
         <div class="due-colonne">
-
         <div class="modulo" id="modulo-contatti">
           <p class="etichetta">Modulo in arrivo</p>
           <h3>Scrivici</h3>
@@ -182,7 +195,7 @@
       <div>
         <h2>Festival</h2>
         <p><a href="2027.html">Contaminazioni 2027</a></p>
-        <p><a href="2026.html">Archivio 2026</a></p>
+        <p><a href="2026.html">2026</a></p>
         <p><a href="galleria.html">Galleria</a></p>
       </div>
       <div>
@@ -201,8 +214,7 @@
     <p class="footer-marchio" aria-hidden="true">ContaminAzioni</p>
     <div class="footer-fondo">
       <p>ContaminAzioni Festival — <span lang="en">Digital Arts, Performance &amp; Electronic Music</span></p>
-
-      <p class="versione">Versione 14</p>
+      <p class="versione">Versione 16</p>
     </div>
   </footer>
 

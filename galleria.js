@@ -17,6 +17,7 @@
   document.body.appendChild(visore);
 
   var foto = visore.querySelector('.visore-foto');
+  foto.draggable = false;
   var didascalia = visore.querySelector('.visore-didascalia');
   var conta = visore.querySelector('.visore-conta');
   var attuale = 0;
@@ -54,7 +55,7 @@
 
   visore.addEventListener('click', function (e) {
     if (trascinato) { trascinato = false; return; }
-    if (e.target === visore) visore.close();
+    if (!e.target.closest('.visore-foto, .visore-didascalia, button')) visore.close();
   });
 
   visore.addEventListener('close', function () {

@@ -1,15 +1,19 @@
 <!DOCTYPE html>
-
 <html lang="it">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <title>Archivio 2026 — ContaminAzioni Festival</title>
+  <title>2026 — ContaminAzioni Festival</title>
   <link rel="stylesheet" href="style.css">
+  <script src="comune.js"></script>
+  <script src="effetti.js" defer></script>
+  <script type="speculationrules">
+  {"prerender":[{"where":{"and":[{"selector_matches":"a[href$='.html']"},{"not":{"selector_matches":"a[href='index.html']"}}]},"eagerness":"moderate"}],
+   "prefetch":[{"where":{"selector_matches":"a[href='index.html']"},"eagerness":"moderate"}]}
+  </script>
 </head>
-<body>
+<body class="pag-2026">
 
   <a class="salta" href="#contenuto">Salta al contenuto</a>
 
@@ -30,10 +34,12 @@
 
   <header>
     <a class="logo" href="index.html">ContaminAzioni</a>
-    <nav class="menu" aria-label="Pagine del sito">
+    <button type="button" class="menu-apri" popovertarget="menu">Menu</button>
+    <nav class="menu" id="menu" popover aria-label="Pagine del sito">
+      <button type="button" class="menu-chiudi" popovertarget="menu" popovertargetaction="hide">Chiudi</button>
       <a href="index.html">Home</a>
       <a href="2027.html">2027</a>
-      <a href="2026.html" aria-current="page">Archivio 2026</a>
+      <a href="2026.html" aria-current="page">2026</a>
       <a href="galleria.html">Galleria</a>
       <a href="about.html">About</a>
       <a class="nav-pulsante" href="https://www.instagram.com/contaminazioni.festival/">Seguici</a>
@@ -44,13 +50,24 @@
 
     <section class="pagina-titolo bianca">
       <div class="contenuto">
-        <p class="etichetta"><span aria-hidden="true">×</span> Archivio</p>
+        <p class="etichetta"><span aria-hidden="true">×</span> ContaminAzioni Festival</p>
         <h1>2026</h1>
         <p class="pagina-sotto">Tema: testo di esempio</p>
       </div>
     </section>
 
-    <section>
+    <nav class="sottomenu" aria-label="In questa pagina">
+      <div class="contenuto">
+        <span class="sottomenu-titolo" aria-hidden="true">In questa pagina</span>
+          <a href="#tema">Il tema</a>
+          <a href="#foto">Foto</a>
+          <a href="#artisti">Artisti</a>
+          <a href="#programma">Programma</a>
+          <a href="#partner">Partner e sponsor</a>
+      </div>
+    </nav>
+
+    <section id="tema">
       <div class="contenuto">
         <div class="sezione-titolo">
           <h2>Il tema</h2>
@@ -64,7 +81,7 @@
       </div>
     </section>
 
-    <section class="bianca">
+    <section id="foto" class="bianca">
       <div class="contenuto">
         <div class="sezione-titolo">
           <h2>Foto</h2>
@@ -78,7 +95,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="artisti">
       <div class="contenuto">
         <div class="sezione-titolo">
           <h2>Artisti</h2>
@@ -96,7 +113,7 @@
       </div>
     </section>
 
-    <section class="bianca">
+    <section id="programma" class="bianca">
       <div class="contenuto">
         <div class="sezione-titolo">
           <h2>Programma</h2>
@@ -130,7 +147,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="partner">
       <div class="contenuto">
         <div class="sezione-titolo">
           <h2>Partner e sponsor</h2>
@@ -171,7 +188,7 @@
       <div>
         <h2>Festival</h2>
         <p><a href="2027.html">Contaminazioni 2027</a></p>
-        <p><a href="2026.html">Archivio 2026</a></p>
+        <p><a href="2026.html">2026</a></p>
         <p><a href="galleria.html">Galleria</a></p>
       </div>
       <div>
@@ -190,8 +207,7 @@
     <p class="footer-marchio" aria-hidden="true">ContaminAzioni</p>
     <div class="footer-fondo">
       <p>ContaminAzioni Festival — <span lang="en">Digital Arts, Performance &amp; Electronic Music</span></p>
-
-      <p class="versione">Versione 14</p>
+      <p class="versione">Versione 16</p>
     </div>
   </footer>
 

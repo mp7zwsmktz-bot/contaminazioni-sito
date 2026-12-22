@@ -1,17 +1,20 @@
 <!DOCTYPE html>
-
 <html lang="it">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <title>Galleria — ContaminAzioni Festival</title>
   <link rel="stylesheet" href="style.css">
-
+  <script src="comune.js"></script>
+  <script src="effetti.js" defer></script>
   <script src="galleria.js" defer></script>
+  <script type="speculationrules">
+  {"prerender":[{"where":{"and":[{"selector_matches":"a[href$='.html']"},{"not":{"selector_matches":"a[href='index.html']"}}]},"eagerness":"moderate"}],
+   "prefetch":[{"where":{"selector_matches":"a[href='index.html']"},"eagerness":"moderate"}]}
+  </script>
 </head>
-<body>
+<body class="pag-galleria">
 
   <a class="salta" href="#contenuto">Salta al contenuto</a>
 
@@ -32,10 +35,12 @@
 
   <header>
     <a class="logo" href="index.html">ContaminAzioni</a>
-    <nav class="menu" aria-label="Pagine del sito">
+    <button type="button" class="menu-apri" popovertarget="menu">Menu</button>
+    <nav class="menu" id="menu" popover aria-label="Pagine del sito">
+      <button type="button" class="menu-chiudi" popovertarget="menu" popovertargetaction="hide">Chiudi</button>
       <a href="index.html">Home</a>
       <a href="2027.html">2027</a>
-      <a href="2026.html">Archivio 2026</a>
+      <a href="2026.html">2026</a>
       <a href="galleria.html" aria-current="page">Galleria</a>
       <a href="about.html">About</a>
       <a class="nav-pulsante" href="https://www.instagram.com/contaminazioni.festival/">Seguici</a>
@@ -57,7 +62,6 @@
           <h2>2026</h2>
           <p class="etichetta">Foto e video</p>
         </div>
-
         <ul class="galleria">
           <li><a href="img/2026/01-magliette.webp" data-visore><img src="img/2026/01-magliette-piccola.webp" alt="Descrizione" width="800" height="450" loading="lazy"></a></li>
           <li><a href="img/2026/02-performance-sipario.webp" data-visore><img src="img/2026/02-performance-sipario-piccola.webp" alt="Descrizione" width="450" height="800" loading="lazy"></a></li>
@@ -82,7 +86,7 @@
       <div>
         <h2>Festival</h2>
         <p><a href="2027.html">Contaminazioni 2027</a></p>
-        <p><a href="2026.html">Archivio 2026</a></p>
+        <p><a href="2026.html">2026</a></p>
         <p><a href="galleria.html">Galleria</a></p>
       </div>
       <div>
@@ -101,8 +105,7 @@
     <p class="footer-marchio" aria-hidden="true">ContaminAzioni</p>
     <div class="footer-fondo">
       <p>ContaminAzioni Festival — <span lang="en">Digital Arts, Performance &amp; Electronic Music</span></p>
-
-      <p class="versione">Versione 14</p>
+      <p class="versione">Versione 16</p>
     </div>
   </footer>
 
