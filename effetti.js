@@ -870,7 +870,7 @@
   function comparse() {
     if (fermo || !('IntersectionObserver' in window)) return;
     var elementi = Array.prototype.slice.call(document.querySelectorAll(
-      'main h2, .frase-grande, .indice li, .riga-info, .riga-programma, .artista, .team li, .modulo, .scheda, .anteprima-titolo, .lista-nomi li, .loghi li, .video-segnaposto'
+      'main h2, .frase-grande, .indice li, .riga-info, .riga-programma, .artista, .team li, .modulo, .scheda, .anteprima-titolo, .lista-nomi li, .loghi li'
     ));
     var attesi = elementi.filter(function (el) {
       return el.getBoundingClientRect().top > window.innerHeight;
@@ -1645,7 +1645,7 @@
   function marchio() {
     var p = document.querySelector('.footer-marchio');
     if (!p) return;
-    var piede = p.parentNode;
+    var riga = p.parentNode;   // la riga con il logo a sinistra e la scritta
     var scritta = document.createElement('span');
     scritta.textContent = p.textContent;
     p.textContent = '';
@@ -1658,13 +1658,13 @@
     var lato = 16, nx = 0, ny = 0, pezzi = [], r = caso(77), prossimo = 0, larghezza = 0;
 
     function adatta() {
-      var stile = getComputedStyle(piede);
-      var spazio = piede.clientWidth - parseFloat(stile.paddingLeft) - parseFloat(stile.paddingRight);
+      var spazio = riga.clientWidth;
       if (spazio <= 0) return;
-      p.style.fontSize = '100px';
+      riga.style.fontSize = '100px';
       var w = scritta.getBoundingClientRect().width;
+      var logo = p.getBoundingClientRect().left - riga.getBoundingClientRect().left;
       if (!w) return;
-      p.style.fontSize = Math.floor(100 * (spazio - 2) / w * 100) / 100 + 'px';
+      riga.style.fontSize = Math.floor(100 * (spazio - 2) / (w + logo) * 100) / 100 + 'px';
       var rp = p.getBoundingClientRect();
       tela.width = Math.ceil(rp.width);
       tela.height = Math.ceil(rp.height);
@@ -1721,13 +1721,13 @@
     });
 
     function misura() {
-      if (piede.clientWidth !== larghezza) {
-        larghezza = piede.clientWidth;
+      if (riga.clientWidth !== larghezza) {
+        larghezza = riga.clientWidth;
         adatta();
         ciclo.ridisegna();
       }
     }
-    if ('ResizeObserver' in window) new ResizeObserver(misura).observe(piede);
+    if ('ResizeObserver' in window) new ResizeObserver(misura).observe(riga);
     else window.addEventListener('resize', misura);
     misura();
 

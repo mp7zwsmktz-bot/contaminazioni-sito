@@ -259,25 +259,11 @@ header {
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
   min-height: 44px;
   font-size: 23px;
   font-weight: 700;
   letter-spacing: -0.055em;
   text-decoration: none;
-}
-
-.logo::after {
-  content: "";
-  width: 18px;
-  height: 18px;
-  background:
-    linear-gradient(var(--nero) 0 0) 0 0 / 6px 6px,
-    linear-gradient(var(--nero) 0 0) 6px 6px / 6px 6px,
-    linear-gradient(var(--lime) 0 0) 12px 0 / 6px 6px,
-    linear-gradient(var(--azzurro) 0 0) 12px 12px / 6px 6px,
-    linear-gradient(var(--nero) 0 0) 0 12px / 6px 6px;
-  background-repeat: no-repeat;
 }
 
 .menu-apri,
@@ -2122,47 +2108,18 @@ main section:not(.bianca) .riga-info {
   image-rendering: pixelated;
 }
 
-.video-segnaposto {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  aspect-ratio: 16 / 9;
+.video-galleria {
   margin-top: 28px;
-  overflow: hidden;
-  background: var(--nero);
-  color: var(--carta);
-  font-family: var(--mono);
-  font-size: 12.5px;
-  text-transform: uppercase;
-}
-
-.video-segnaposto > span:not(.video-play) {
-  position: relative;
-  z-index: 1;
-  padding: 3px 8px;
   background: var(--nero);
 }
 
-.video-play {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 80px;
-  height: 80px;
-  background: var(--lime);
-  color: var(--nero);
-  font-size: 26px;
-}
-
-@media (min-width: 800px) {
-  .video-segnaposto {
-    aspect-ratio: 24 / 9;
-  }
+.video-galleria video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 80vh;
+  object-fit: cover;
 }
 
 .visore {
@@ -2324,8 +2281,7 @@ footer a:hover {
   position: relative;
   width: fit-content;
   max-width: 100%;
-  margin: clamp(40px, 6vw, 96px) 0 clamp(16px, 2vw, 32px);
-  font-size: 12.6cqi;
+  margin: 0;
   font-weight: 700;
   letter-spacing: -0.065em;
   line-height: 1.02;
@@ -2499,7 +2455,7 @@ h1.scrivi::before {
 
 .js .menu:popover-open a,
 .js .menu:popover-open .menu-chiudi {
-  animation: comparsa 0.3s steps(3, end) both;
+  animation: comparsa 0.3s steps(3, end) backwards;
 }
 
 .js .menu:popover-open a:nth-of-type(2) { animation-delay: 0.04s; }
@@ -2509,8 +2465,8 @@ h1.scrivi::before {
 .js .menu:popover-open a:nth-of-type(6) { animation-delay: 0.2s; }
 
 @keyframes comparsa {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0 0 0 0); }
+  from { transform: translateX(-16px); }
+  to { transform: none; }
 }
 
 @media (min-width: 800px) {
@@ -2631,20 +2587,6 @@ html.fermo .velo-foto {
   --dati-chiari: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 4' width='32' height='4' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath fill='%23e4e4e1' d='M0 0h32v4H0z'/%3E%3Cpath fill='%23d8ff1e' d='M9 0h1v1h-1zM10 2h3v1h-3zM26 2h1v1h-1z'/%3E%3Cpath fill='%239cc0ea' d='M4 0h3v1h-3zM1 1h1v1h-1zM4 1h3v1h-3zM21 2h3v1h-3z'/%3E%3Cpath fill='%234a80d6' d='M20 2h1v1h-1zM16 3h3v1h-3zM20 3h1v1h-1z'/%3E%3Cpath fill='%239a9a96' d='M30 0h2v1h-2zM0 1h1v1h-1zM27 2h1v1h-1zM2 3h1v1h-1zM7 3h2v1h-2z'/%3E%3Cpath fill='%23000000' d='M14 0h1v1h-1zM24 0h2v1h-2zM13 1h1v1h-1zM24 1h2v1h-2zM13 2h1v1h-1zM15 3h1v1h-1z'/%3E%3C/svg%3E");
 }
 
-.video-banda {
-  position: relative;
-  height: clamp(220px, 48vh, 540px);
-  overflow: hidden;
-  background: var(--nero);
-}
-
-.video-banda video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 .team li {
   position: relative;
 }
@@ -2656,4 +2598,44 @@ html.fermo .velo-foto {
   aspect-ratio: 4 / 5;
   object-fit: cover;
   background: var(--grigio-chiaro);
+}
+
+.logo img {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin-right: 8px;
+}
+
+@media (min-width: 1800px) {
+  .logo img {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+@media (max-width: 359px) {
+  header {
+    column-gap: 8px;
+  }
+
+  .logo img {
+    width: 32px;
+    height: 32px;
+    margin-right: 6px;
+  }
+}
+
+.footer-firma {
+  display: flex;
+  align-items: center;
+  gap: 0.2em;
+  margin: clamp(40px, 6vw, 96px) 0 clamp(16px, 2vw, 32px);
+  font-size: 10.2cqi;
+}
+
+.footer-logo {
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
 }

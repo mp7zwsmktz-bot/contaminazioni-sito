@@ -109,19 +109,8 @@
   }
 
   pronto(function () {
-    Array.prototype.forEach.call(document.querySelectorAll('video[data-ciclo]'), function (video) {
-      var visibile = false;
-      function regola() {
-        if (visibile && !fermo()) {
-          var avvio = video.play();
-          if (avvio && avvio.catch) avvio.catch(function () {});
-        } else {
-          video.pause();
-        }
-      }
-      video.muted = true;
-      inVista(video, function () { visibile = true; regola(); }, function () { visibile = false; regola(); });
-      ascoltatori.push(regola);
+    Array.prototype.forEach.call(document.querySelectorAll('.video-galleria video'), function (video) {
+      ascoltatori.push(function () { if (fermo()) video.pause(); });
     });
   });
 
